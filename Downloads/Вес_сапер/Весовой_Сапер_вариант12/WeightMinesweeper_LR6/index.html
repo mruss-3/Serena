@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Весовой Сапёр — Панель администратора</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">⚑ ВЕСОВОЙ САПЁР</div>
+        <div class="header-subtitle">Панель администратора</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Управление игровыми картами</h1>
+            <p>Создавайте, редактируйте и удаляйте пресеты игровых уровней.</p>
+        </section>
+
+        <!-- Форма создания карты -->
+        <section class="panel">
+            <h2>＋ Создать новую карту</h2>
+
+            <form id="mapForm">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="mapName">Название карты</label>
+                        <input
+                            type="text"
+                            id="mapName"
+                            placeholder="Например: Учебная карта"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mapRows">Количество строк</label>
+                        <input
+                            type="number"
+                            id="mapRows"
+                            min="2"
+                            max="30"
+                            value="10"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mapColumns">Количество столбцов</label>
+                        <input
+                            type="number"
+                            id="mapColumns"
+                            min="2"
+                            max="30"
+                            value="10"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="mapMines">Координаты и вес мин</label>
+                    <textarea
+                        id="mapMines"
+                        rows="5"
+                        placeholder="Каждая мина с новой строки:&#10;2,3,1&#10;4,5,3&#10;7,1,1"
+                    ></textarea>
+                    <small>
+                        Формат: строка, столбец, вес.
+                        Обычная мина — 1, тяжёлая — 3.
+                    </small>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    Создать карту
+                </button>
+
+            </form>
+        </section>
+
+        <!-- Список карт -->
+        <section class="panel">
+            <h2>Список игровых карт</h2>
+
+            <div class="filters">
+
+                <div class="form-group">
+                    <label for="searchInput">Поиск по названию</label>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Введите название карты..."
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="mineFilter">Максимальный суммарный вес мин</label>
+                    <input
+                        type="number"
+                        id="mineFilter"
+                        min="0"
+                        placeholder="Например: 10"
+                    >
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+                <table id="mapsTable">
+                    <thead>
+                        <tr>
+                            <th>Название</th>
+                            <th>Размер поля</th>
+                            <th>Количество мин</th>
+                            <th>Суммарный вес</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mapsTableBody">
+                        <tr>
+                            <td colspan="5" class="empty-message">
+                                Карты пока не добавлены
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer>
+            Весовой Сапёр · Лабораторная работа № 6 · Вариант 12
+        </footer>
+
+    </main>
+
+    <script type="module" src="js/crud.js"></script>
+
+</body>
+</html>
