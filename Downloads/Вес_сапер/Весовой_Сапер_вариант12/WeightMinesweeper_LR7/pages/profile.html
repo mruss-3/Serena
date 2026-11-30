@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0e11">
+
+    <title>Профиль сапёра | Весовой Сапёр</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-container">
+
+        <a href="../index.html" class="logo">
+            WEIGHT MINESWEEPER
+        </a>
+
+        <nav class="desktop-nav">
+            <a href="../index.html">Главная</a>
+            <a href="profile.html" class="active">Профиль сапёра</a>
+        </nav>
+
+        <button class="burger" id="burger" aria-label="Открыть меню">
+            ☰
+        </button>
+
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu">
+        <a href="../index.html" class="mobile-link">Главная</a>
+        <a href="profile.html" class="mobile-link">Профиль сапёра</a>
+    </nav>
+</header>
+
+<main class="profile-page">
+
+    <section class="profile-hero">
+        <div class="profile-avatar">🧑‍🚀</div>
+
+        <div>
+            <p class="eyebrow">ЛИЧНОЕ ДЕЛО</p>
+            <h1>Профиль сапёра</h1>
+            <p>Статистика твоих исследовательских миссий</p>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+
+        <article class="stat-card">
+            <div class="stat-icon">🏆</div>
+            <p>Победы</p>
+            <strong id="profile-wins">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">💥</div>
+            <p>Взрывы</p>
+            <strong id="profile-explosions">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">🎮</div>
+            <p>Всего миссий</p>
+            <strong id="profile-missions">0</strong>
+        </article>
+
+        <article class="stat-card">
+            <div class="stat-icon">📊</div>
+            <p>Успешность</p>
+            <strong id="profile-success">0%</strong>
+        </article>
+
+    </section>
+
+    <section class="profile-details">
+        <h2>Сводка достижений</h2>
+
+        <div class="progress-info">
+            <span>Успешно завершённые миссии</span>
+            <strong id="success-label">0 из 0</strong>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill" id="success-progress"></div>
+        </div>
+
+        <p class="profile-note" id="profile-message">
+            Твои первые миссии ещё впереди. Удачи, сапёр!
+        </p>
+    </section>
+
+    <a href="../index.html" class="back-button">
+        ← Вернуться к игре
+    </a>
+
+</main>
+
+<script type="module" src="../js/profile.js"></script>
+
+</body>
+</html>

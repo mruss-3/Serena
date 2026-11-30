@@ -1,0 +1,1138 @@
+
+:root {
+    --bg: #0b0e11;
+    --panel: #111820;
+    --panel-light: #18232c;
+    --border: #293943;
+    --text: #dce8ed;
+    --muted: #82939d;
+    --green: #00e676;
+    --green-dark: #00a854;
+    --red: #ff4545;
+    --blue: #00b8ff;
+    --accent: #00e676;
+    --font: 'Courier New', monospace;
+}
+
+/* ===== ОБЩИЕ СТИЛИ ===== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #17242a 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: var(--font);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ===== ШАПКА ===== */
+
+.header {
+    min-height: 75px;
+    padding: 15px 5%;
+    background: rgba(11, 14, 17, 0.95);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: var(--green);
+    font-size: 22px;
+    font-weight: bold;
+    text-decoration: none;
+    letter-spacing: 2px;
+}
+
+.top-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-link {
+    color: var(--muted);
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--green);
+}
+
+.burger,
+.mobile-menu {
+    display: none;
+}
+
+/* ===== ОСНОВНАЯ ОБЛАСТЬ ===== */
+
+.site-shell {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 45px 0;
+}
+
+/* ===== ПРИВЕТСТВИЕ ===== */
+
+.welcome-section {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 35px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0, 230, 118, 0.05);
+}
+
+.status-label {
+    color: var(--green);
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(26px, 5vw, 42px);
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+h1 span {
+    color: var(--green);
+}
+
+.welcome-description {
+    color: var(--muted);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.rules-panel {
+    padding: 22px;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.rules-panel h2 {
+    color: var(--green);
+    font-size: 17px;
+    margin-bottom: 20px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.rule-item:last-child {
+    border-bottom: none;
+}
+
+.rule-icon {
+    color: var(--green);
+    font-weight: bold;
+}
+
+.rule-item p {
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* ===== КНОПКИ ===== */
+
+.start-button,
+.back-button,
+.profile-link {
+    display: inline-block;
+    padding: 15px 25px;
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    background: var(--green);
+    color: #07120b;
+    font-family: var(--font);
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.start-button:hover {
+    background: transparent;
+    color: var(--green);
+    box-shadow: 0 0 18px rgba(0, 230, 118, 0.2);
+}
+
+.back-button {
+    background: transparent;
+    color: var(--green);
+    padding: 10px 15px;
+}
+
+.back-button:hover {
+    background: var(--green);
+    color: #07120b;
+}
+
+/* ===== ИГРОВАЯ ОБЛАСТЬ ===== */
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.section-heading h2 {
+    color: var(--green);
+    font-size: 24px;
+}
+
+/* Основная сетка: игра + карты */
+
+.hud-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 20px;
+    align-items: start;
+    margin-bottom: 20px;
+}
+
+.hud-item {
+    min-width: 0;
+    padding: 18px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Статус */
+
+.game-status-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.hud-label {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.hud-item strong {
+    color: var(--green);
+    font-size: 19px;
+}
+
+/* Игровая статистика */
+
+.game-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 15px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+
+/* Игровое поле */
+
+#game {
+    display: block;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 15px auto 0;
+    background: #080d11;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+/* Результат миссии */
+
+.result-box {
+    margin-top: 15px;
+    padding: 12px;
+    background: var(--panel-light);
+    color: var(--muted);
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+/* ===== ДОСТУПНЫЕ КАРТЫ ===== */
+
+.inventory-panel {
+    min-width: 0;
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.inventory-panel h3 {
+    color: var(--green);
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.panel-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.hotbar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.map-card,
+.hotbar-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    background: var(--panel-light);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--font);
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.map-card:hover,
+.map-card.selected,
+.hotbar-card:hover,
+.hotbar-card.selected {
+    border-color: var(--green);
+    box-shadow: 0 0 10px rgba(0, 230, 118, 0.12);
+}
+
+.map-card strong {
+    color: var(--green);
+}
+
+.map-card span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.empty-message {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ===== ВИРТУАЛЬНОЕ УПРАВЛЕНИЕ ===== */
+
+/* На компьютере используются клавиши клавиатуры.
+   На телефоне показываем экранные кнопки. */
+
+.mobile-controls {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 20px auto;
+    padding: 15px;
+    background: var(--panel-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.mobile-controls h3 {
+    color: var(--green);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.control-button,
+.control-action {
+    width: 65px;
+    height: 55px;
+    border: 1px solid #e89bc2;
+    border-radius: 12px;
+    background: #25202a;
+    color: white;
+    font-family: var(--font);
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.control-action {
+    width: 110px;
+    background: #e89bc2;
+    color: #171219;
+    font-weight: bold;
+}
+
+/* ===== ПОДСКАЗКИ ===== */
+
+.controls-hint {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ===== МИНИ-ПРОФИЛЬ В ИГРЕ ===== */
+
+.player-mini-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 20px 24px;
+    margin-bottom: 25px;
+    background: linear-gradient(120deg, #17232c, #111820);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+}
+
+.player-mini-info {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.player-mini-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    font-size: 30px;
+    background: #26333e;
+    border-radius: 50%;
+}
+
+.player-mini-label {
+    color: var(--accent);
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.player-mini-info h3 {
+    margin: 5px 0 0;
+    font-size: 16px;
+}
+
+.player-mini-stats {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.mini-stat {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.mini-stat > span {
+    font-size: 24px;
+}
+
+.mini-stat strong,
+.mini-stat small {
+    display: block;
+}
+
+.mini-stat strong {
+    color: var(--accent);
+    font-size: 20px;
+}
+
+.mini-stat small {
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.player-mini-panel .profile-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 18px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 7px;
+    background: transparent;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.player-mini-panel .profile-link:hover {
+    color: #080d11;
+    background: var(--accent);
+}
+
+/* ===== СТАРЫЕ ЭЛЕМЕНТЫ ИГРОВОГО ИНТЕРФЕЙСА ===== */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 20px;
+    align-items: start;
+}
+
+.game-board-panel {
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.board-title {
+    color: var(--green);
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+#game-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+    object-fit: contain;
+    background: #080d11;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+/* ===== СТРАНИЦА ПРОФИЛЯ ===== */
+
+.profile-page {
+    width: min(1100px, 92%);
+    margin: 50px auto;
+    padding-bottom: 50px;
+}
+
+.profile-hero {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 35px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #171f28, #10161d);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 55px;
+    background: #222d38;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.profile-hero h1 {
+    margin: 8px 0;
+    font-size: clamp(26px, 5vw, 40px);
+}
+
+.profile-hero p:last-child {
+    color: var(--muted);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 25px 20px;
+    text-align: center;
+    background: #151d25;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+}
+
+.stat-icon {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    display: block;
+    color: var(--accent);
+    font-size: 34px;
+}
+
+.profile-details {
+    padding: 30px;
+    background: #151d25;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.profile-details h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 12px;
+    color: var(--muted);
+}
+
+.progress-info strong {
+    color: var(--accent);
+}
+
+.progress-track {
+    width: 100%;
+    height: 14px;
+    overflow: hidden;
+    background: #080d11;
+    border-radius: 20px;
+}
+
+.progress-fill {
+    width: 0;
+    height: 100%;
+    background: var(--accent);
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+.profile-note {
+    margin-top: 22px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.profile-game-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 15px 0;
+    padding: 12px 22px;
+    color: var(--accent);
+    background: #151d25;
+    border: 1px solid var(--accent);
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.profile-game-link:hover {
+    color: #080d11;
+    background: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* Совместимость с шапкой страницы профиля */
+
+.site-header {
+    min-height: 75px;
+    padding: 15px 5%;
+    background: rgba(11, 14, 17, 0.95);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 10;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.desktop-nav {
+    display: flex;
+    gap: 30px;
+}
+
+.desktop-nav a {
+    color: var(--muted);
+    text-decoration: none;
+}
+
+.desktop-nav a:hover,
+.desktop-nav a.active {
+    color: var(--green);
+}
+
+/* ===== ПОДВАЛ ===== */
+
+.footer {
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* ===== АДАПТИВНОСТЬ: ПЛАНШЕТЫ ===== */
+
+@media (max-width: 900px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== АДАПТИВНОСТЬ: ТЕЛЕФОНЫ ===== */
+
+@media (max-width: 768px) {
+
+    /* Шапка и мобильное меню */
+
+    .header,
+    .site-header {
+        padding: 15px 4%;
+    }
+
+    .header-container {
+        width: 100%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .top-nav,
+    .desktop-nav {
+        display: none;
+    }
+
+    .burger {
+        display: block;
+        background: transparent;
+        border: 1px solid var(--green);
+        color: var(--green);
+        padding: 8px 12px;
+        border-radius: 5px;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .mobile-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        padding: 15px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .mobile-menu.open {
+        display: flex;
+    }
+
+    .mobile-link {
+        color: var(--text);
+        text-decoration: none;
+        padding: 10px;
+    }
+
+    /* Общая ширина сайта */
+
+    .site-shell {
+        width: 96%;
+        padding: 20px 0;
+    }
+
+    .welcome-section {
+        padding: 22px;
+    }
+
+    /* Игровая сетка: строго вертикально */
+
+    .hud-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        gap: 18px;
+    }
+
+    .hud-item.game-area {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        min-width: 0;
+        flex: none;
+        padding: 10px;
+    }
+
+    .game-status-row,
+    .game-stats {
+        width: 100%;
+    }
+
+    .game-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+        font-size: 11px;
+    }
+
+    /* Canvas занимает всю ширину игрового блока */
+
+    #game {
+        display: block;
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        margin: 12px auto;
+    }
+
+    /* Управление находится под Canvas */
+
+    .mobile-controls {
+        display: flex;
+        width: 100%;
+        margin: 15px auto 5px;
+        padding: 15px 10px;
+        gap: 10px;
+    }
+
+    .control-row {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .control-button {
+        width: 55px;
+        height: 50px;
+        min-width: 55px;
+        min-height: 50px;
+        font-size: 22px;
+        touch-action: none;
+    }
+
+    .control-action {
+        width: 110px;
+        min-height: 46px;
+        font-size: 14px;
+        touch-action: manipulation;
+    }
+
+    /* Карты располагаются ниже управления */
+
+    .inventory-panel {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        flex: none;
+        margin-top: 0;
+    }
+
+    .hotbar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    /* Мини-профиль */
+
+    .player-mini-panel {
+        align-items: flex-start;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .player-mini-stats {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .player-mini-panel .profile-link {
+        width: 100%;
+    }
+
+    /* Остальные элементы */
+
+    .controls-hint {
+        display: none;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer {
+        font-size: 9px;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* ===== МАЛЕНЬКИЕ ТЕЛЕФОНЫ ===== */
+
+@media (max-width: 400px) {
+
+    .site-shell {
+        width: 98%;
+    }
+
+    .logo {
+        font-size: 14px;
+    }
+
+    .game-stats {
+        font-size: 10px;
+    }
+
+    .control-button {
+        width: 50px;
+        min-width: 50px;
+    }
+
+    .hotbar {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-page {
+        width: 94%;
+        margin-top: 25px;
+    }
+
+    .profile-hero {
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .profile-avatar {
+        width: 65px;
+        height: 65px;
+        font-size: 35px;
+    }
+
+    .stat-card {
+        padding: 18px 10px;
+    }
+
+    .stat-card strong {
+        font-size: 28px;
+    }
+
+    .profile-details {
+        padding: 20px;
+    }
+
+    .progress-info {
+        flex-wrap: wrap;
+    }
+}
+
+/* ===== ФИНАЛЬНОЕ ИСПРАВЛЕНИЕ РАСКЛАДКИ ИГРЫ ===== */
+
+@media screen and (max-width: 1000px) {
+
+    .site-shell {
+        width: 96%;
+        max-width: 100%;
+        padding: 15px 0;
+    }
+
+    /* Убираем две колонки */
+    .hud-panel {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 20px !important;
+    }
+
+    /* Игровой блок занимает всю ширину */
+    .hud-item {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    /* Canvas растягивается вместе с блоком */
+    #game {
+        display: block !important;
+        width: 100% !important;
+        max-width: 640px !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        margin: 15px auto !important;
+    }
+
+    /* Управление непосредственно под полем */
+    .mobile-controls {
+        display: flex !important;
+        width: 100%;
+        align-items: center;
+        margin: 15px auto;
+    }
+
+    /* Карты идут после управления */
+    .inventory-panel {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+    }
+
+    .hotbar {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .controls-hint {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    .site-shell {
+        width: 100%;
+        padding: 10px 6px;
+    }
+
+    .hud-item {
+        padding: 8px !important;
+    }
+
+    #game {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+    }
+
+    .game-stats {
+        gap: 7px;
+        font-size: 10px;
+    }
+
+    .control-button {
+        width: 55px;
+        height: 50px;
+    }
+
+    .inventory-panel {
+        padding: 15px;
+    }
+}
+
+/* ===== ИСПРАВЛЕНИЕ ШИРИНЫ ИГРОВОГО ПОЛЯ ===== */
+
+@media screen and (max-width: 1000px) {
+
+    .hud-panel {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .hud-item.game-area {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 0 0 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    #game {
+        display: block !important;
+        width: 100% !important;
+        max-width: 640px !important;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        margin: 15px auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .inventory-panel {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+}

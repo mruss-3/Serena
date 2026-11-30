@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0e11">
+    <title>Весовой Сапёр — Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">⚑ ВЕСОВОЙ САПЁР</a>
+
+        <nav class="top-nav">
+            <a href="index.html" class="nav-link active">Главная</a>
+            <a href="pages/profile.html" class="nav-link">Профиль сапёра</a>
+        </nav>
+
+        <button class="burger" id="burger" aria-label="Открыть меню">
+            ☰
+        </button>
+
+        <nav class="mobile-menu" id="mobile-menu">
+            <a href="index.html" class="mobile-link">Главная</a>
+            <a href="pages/profile.html" class="mobile-link">Профиль сапёра</a>
+        </nav>
+    </header>
+
+    <main class="site-shell">
+
+        <!-- Приветствие и правила -->
+        <section class="welcome-section" id="welcome-section">
+            <div class="welcome-content">
+                <div class="status-label">● СИСТЕМА ГОТОВА К РАБОТЕ</div>
+
+                <h1>МИССИЯ: <span>ВЕСОВОЙ САПЁР</span></h1>
+
+                <p class="welcome-description">
+                    Добро пожаловать, боец! Твоя задача — исследовать игровое поле,
+                    обнаруживать мины и избегать взрывов.
+                </p>
+
+                <div class="rules-panel">
+                    <h2>ПРАВИЛА МИССИИ</h2>
+
+                    <div class="rule-item">
+                        <span class="rule-icon">01</span>
+                        <p>Перемещайся по закрытым клеткам игрового поля.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <span class="rule-icon">02</span>
+                        <p>Нажми Enter, чтобы просканировать соседние клетки.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <span class="rule-icon">03</span>
+                        <p>Обычная мина имеет вес 1, тяжёлая — вес 3.</p>
+                    </div>
+
+                    <div class="rule-item">
+                        <span class="rule-icon">04</span>
+                        <p>Используй подсказки и флаги, чтобы не попасть на мину.</p>
+                    </div>
+                </div>
+
+                <button class="start-button" id="start-mission">
+                    ▶ НАЧАТЬ МИССИЮ
+                </button>
+            </div>
+        </section>
+
+        <!-- Игровая область -->
+        <section class="game-section" id="game-section" hidden>
+
+            <div class="section-heading">
+                <div>
+                    <div class="status-label">● МИССИЯ АКТИВНА</div>
+                    <h2>ИГРОВОЙ ТЕРМИНАЛ</h2>
+                </div>
+
+                <button class="back-button" id="back-to-rules">
+                    ← К ПРАВИЛАМ
+                </button>
+            </div>
+
+            <!-- Мини-профиль -->
+            <div class="player-mini-panel">
+
+                <div class="player-mini-info">
+                    <div class="player-mini-avatar">🧑‍🚀</div>
+
+                    <div>
+                        <span class="player-mini-label">АКТИВНЫЙ ИГРОК</span>
+                        <h3>Сапёр-разведчик</h3>
+                    </div>
+                </div>
+
+                <div class="player-mini-stats">
+
+                    <div class="mini-stat">
+                        <span>🏆</span>
+                        <div>
+                            <strong id="mini-wins">0</strong>
+                            <small>Победы</small>
+                        </div>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span>💥</span>
+                        <div>
+                            <strong id="mini-explosions">0</strong>
+                            <small>Взрывы</small>
+                        </div>
+                    </div>
+
+                    <div class="mini-stat">
+                        <span>🎮</span>
+                        <div>
+                            <strong id="mini-missions">0</strong>
+                            <small>Миссии</small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <a href="pages/profile.html" class="profile-link">
+                    МОЙ ПРОФИЛЬ →
+                </a>
+
+            </div>
+
+            <!-- Основная игровая область -->
+            <div class="hud-panel">
+
+                <!-- Игровое поле и управление -->
+                <div class="hud-item game-area">
+
+                    <div class="game-status-row">
+                        <span class="hud-label">СОСТОЯНИЕ МИССИИ:</span>
+                        <strong id="game-status">Ожидание</strong>
+                    </div>
+
+                    <div class="game-stats">
+                        <span>Строка: <strong id="hud-row">1</strong></span>
+                        <span>Столбец: <strong id="hud-col">1</strong></span>
+                        <span>Сканирования: <strong id="hud-scans">0</strong></span>
+                        <span>Флаги: <strong id="hud-flags">0</strong></span>
+                        <span>Обычные мины: <strong id="hud-light">8</strong></span>
+                        <span>Тяжёлые мины: <strong id="hud-heavy">4</strong></span>
+                    </div>
+
+                    <canvas id="game" width="640" height="640">
+                        Ваш браузер не поддерживает Canvas.
+                    </canvas>
+
+                    <div id="hud-message" class="result-box">
+                        Ожидание запуска игры...
+                    </div>
+
+                    <!-- Управление сразу под полем -->
+                    <div class="mobile-controls">
+
+                        <h3>УПРАВЛЕНИЕ</h3>
+
+                        <div class="control-row">
+                            <button type="button" class="control-button" data-control="up">▲</button>
+                        </div>
+
+                        <div class="control-row">
+                            <button type="button" class="control-button" data-control="left">◀</button>
+                            <button type="button" class="control-button" data-control="down">▼</button>
+                            <button type="button" class="control-button" data-control="right">▶</button>
+                        </div>
+
+                        <div class="control-row">
+                            <button type="button" class="control-action" data-control="scan">СКАН</button>
+                            <button type="button" class="control-action" data-control="flag">ФЛАГ</button>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Панель доступных карт -->
+                <aside class="inventory-panel">
+
+                    <h3>ДОСТУПНЫЕ КАРТЫ</h3>
+
+                    <p class="panel-description">
+                        Выбери карту для прохождения миссии.
+                    </p>
+
+                    <div id="hotbar" class="hotbar">
+                        <p class="empty-message">
+                            Карты пока не добавлены.
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+            <!-- Подсказки -->
+            <div class="controls-hint">
+                <span>W A S D — движение</span>
+                <span>ENTER — сканирование</span>
+                <span>F — флаг</span>
+                <span>R — перезапуск</span>
+                <span>SPACE — пауза</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        ВЕСОВОЙ САПЁР · ЛАБОРАТОРНАЯ РАБОТА № 7 · ВАРИАНТ 12
+    </footer>
+
+    <script type="module" src="js/site.js"></script>
+
+    <!-- Обновление мини-статистики -->
+    <script type="module">
+        import { getStats } from './js/hud.js';
+
+        function updateMiniProfile() {
+            const stats = getStats();
+
+            document.querySelector('#mini-wins').textContent =
+                stats.wins || 0;
+
+            document.querySelector('#mini-explosions').textContent =
+                stats.explosions || 0;
+
+            document.querySelector('#mini-missions').textContent =
+                stats.missions || 0;
+        }
+
+        updateMiniProfile();
+
+        window.addEventListener('focus', updateMiniProfile);
+        window.addEventListener('storage', updateMiniProfile);
+        window.addEventListener('stats:updated', updateMiniProfile);
+    </script>
+
+</body>
+</html>
